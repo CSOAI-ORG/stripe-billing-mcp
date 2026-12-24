@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 import sys
+import os as _os
+sys.path.insert(0, _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
 import os
 import json
 import pytest
@@ -26,7 +28,7 @@ _patcher_mod = patch.dict("sys.modules", {"stripe": _mock_stripe})
 _patcher_env = patch.dict(os.environ, {"STRIPE_SECRET_KEY": "sk_test_mock_key_12345"})
 _patcher_mod.start()
 _patcher_env.start()
-import server
+from stripe_billing_mcp import server
 _patcher_env.stop()
 _patcher_mod.stop()
 
