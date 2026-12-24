@@ -11,7 +11,7 @@ Run:     STRIPE_SECRET_KEY=sk_... python server.py
 
 
 import sys, os
-from auth_middleware import check_access
+from .auth_middleware import check_access
 
 import json
 from datetime import datetime, timedelta

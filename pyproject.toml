@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 [project]
 name = "stripe-billing-mcp"
-version = "1.0.6"
+version = "1.0.7"
 description = "Stripe Billing automation via MCP. Includes create customer, search customers, create subscription. By MEOK AI Labs."
 license = {file = "LICENSE"}
 requires-python = ">=3.10"
@@ -24,5 +24,8 @@ packages = ["."]
 only-include = ["server.py", "auth_middleware.py"]
 
 [project.scripts]
-stripe-billing-mcp = "server:main"
-stripe_billing_mcp = "server:main"
+stripe-billing-mcp = "stripe_billing_mcp.server:main"
+stripe_billing_mcp = "stripe_billing_mcp.server:main"
+
+[tool.setuptools]
+packages = ["stripe_billing_mcp"]
